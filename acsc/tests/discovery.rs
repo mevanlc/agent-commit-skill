@@ -171,7 +171,7 @@ fn discovery_uses_codex_home_and_never_changes_launch_defaults() {
     let contents = r#"{"models":[{"slug":"new","display_name":"Latest","default_reasoning_level":"ultra","priority":1,"supported_reasoning_levels":[{"effort":"ultra"}]}]}"#;
     fs::write(&cache, contents).unwrap();
     let models = binary(temp.path())
-        .args(["--models", "--harness", "codex"])
+        .args(["--models", "-r", "codex"])
         .output()
         .unwrap();
     assert!(

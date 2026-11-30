@@ -96,7 +96,7 @@ fn alias_options_and_repeated_shorthand_are_last_wins() {
         &[
             "--harness",
             "claude",
-            "--harness",
+            "-r",
             "codex",
             "-a",
             "--mode",
@@ -156,6 +156,7 @@ fn all_override_directions_and_attached_short_values_work() {
     let resolved = plan(
         "",
         &[
+            "-rclaude",
             "--harness=codex",
             "-s",
             "-k",
@@ -175,6 +176,7 @@ fn all_override_directions_and_attached_short_values_work() {
         ],
     )
     .selections;
+    assert_eq!(resolved.harness.value, Harness::Codex);
     assert_eq!(resolved.mode.value, Mode::All);
     assert_eq!(resolved.skill.value, "custom");
     assert_eq!(resolved.model.value.as_deref(), Some("quick"));

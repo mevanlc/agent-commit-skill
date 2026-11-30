@@ -42,7 +42,7 @@ pub fn command() -> Command {
         .about("Launch an agent's commit skill")
         .args_override_self(true)
         .after_help("Later options override earlier selections. Harness and mode are required for launching (flags or configuration).\nArguments after -- go unchanged to the harness.\nExample: acsc --harness codex -a -yp --staged --no-push -e high")
-        .arg(value("harness", "Agent harness").value_parser(clap::value_parser!(Harness)))
+        .arg(value("harness", "Agent harness").short('r').value_parser(clap::value_parser!(Harness)))
         .arg(value("mode", "Commit scope").value_parser(clap::value_parser!(Mode)))
         .arg(flag("all", "Commit all changes").short('a'))
         .arg(flag("staged", "Commit staged changes").short('s'))

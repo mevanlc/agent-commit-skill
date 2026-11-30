@@ -24,7 +24,7 @@ Use `--command PROGRAM` or configuration to select another executable.
 ## Usage
 
 ```sh
-acsc --harness codex --staged
+acsc -r codex --staged
 acsc --harness codex -a -y -p -m gpt-6.1-sol -e high
 acsc --harness claude -k -. --model sonnet
 acsc --harness antigravity -a --model pro
@@ -43,7 +43,7 @@ their sources without starting a child process.
 
 | Selection | Options |
 |---|---|
-| Harness | `--harness antigravity\|copilot\|codex\|claude` |
+| Harness | `-r/--harness antigravity\|copilot\|codex\|claude` |
 | Mode | `--mode all\|staged\|ask`; `-a/--all`, `-s/--staged`, `-k/--ask` |
 | Preconfirm | `-y/--yes`, `--no-yes` |
 | Push | `-p/--push`, `--no-push` |
